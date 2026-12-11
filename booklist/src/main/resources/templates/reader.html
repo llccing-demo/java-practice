@@ -18,11 +18,17 @@
 
         <a th:href="@{/book/{id}/edit(id=${book.id})}">Edit</a>
 
+        check recommand id: <span th:text="${recommandId}">Recommand ID</span>
+
         <form th:action="@{/delete(id=${book.id})}"
               method="post">
             <button type="submit">Delete</button>
         </form>
     </li>
 </ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
 </body>
 </html>
