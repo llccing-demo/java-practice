@@ -1,0 +1,20 @@
+server.port: 8082
+
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          inventory:
+            provider: auth-server
+            authorization-grant-type: client_credentials
+            client-id: ${INVENTORY_CLIENT_ID}
+            client-secret: ${INVENTORY_CLIENT_SECRET}
+            scope: books.read
+        provider:
+          auth-server:
+            token-uri: http://localhost:9000/oauth2/token
+inventory:
+  client-id: management-client
+  client-secret: dev-secret
+  base-url: http://localhost:8081/
